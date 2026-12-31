@@ -54,6 +54,15 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin-bottom:28px}secti
 .plate{height:150px;display:grid;place-items:center}.plate span{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:#fff;border:9px double #d9d2c3;font-size:3.2rem;box-shadow:0 10px 18px #0004}
 .food h3{margin:14px 10px 2px}.food p{margin:0 14px 10px}.food button{margin-bottom:16px}
 @media(max-width:700px){.mapwrap{grid-template-columns:1fr}}
+.leader{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:start;max-width:1000px;margin:auto}
+.leader figure{margin:0}
+.leader img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:linear-gradient(#2f8f5b,#0b4f4a)}
+.leader figcaption{font-size:.82rem;opacity:.75;margin-top:8px;text-align:center}
+.leader h3{font-size:1.8rem;margin:0 0 .15em}
+.leader .role{color:var(--red);font-weight:600;margin:0 0 14px}
+.leader table{margin:0 0 16px}
+.leader td:first-child{width:36%}
+@media(max-width:700px){.leader{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -135,6 +144,32 @@ const FOOD=[
 ['Coconut naru|নারকেল নাড়ু','Noakhali|নোয়াখালী','d','🥥','Coconut and molasses balls.|নারকেল ও গুড়ের নাড়ু।']];
 function foodSec(){const g=['#f6b93b,#e55039','#38ada9,#0a3d62','#f8a5c2,#786fa6','#b8e994,#079992'];
 return btns([['all','All|সব'],['s','Savoury|ঝাল খাবার'],['d','Sweets|মিষ্টি']],ft,'ft')+`<div class="row"><button id="lucky">🎲 ${t('Surprise me|একটি বেছে দিন')}</button></div><div class="grid">${FOOD.map((x,i)=>ft!=='all'&&x[2]!==ft?'':`<article class="box food"><div class="plate" style="background:linear-gradient(135deg,${g[i%4]})"><span>${x[3]}</span></div><h3>${t(x[0])}</h3><p><b>${t(x[1])}</b><br>${t(x[4])}</p><button data-food="${i}">${t('Where to try|কোথায় খাবেন')}</button></article>`).join('')}</div>`}
+const PM_WIKI='https://en.wikipedia.org/wiki/Tarique_Rahman';
+const PM_PHOTO='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Prime_Minister_Tarique_Rahman_at_Prime_Minister%E2%80%99s_Office_in_Tejgaon%2C_Dhaka_2026-12-14_%28cropped%29.jpg/500px-Prime_Minister_Tarique_Rahman_at_Prime_Minister%E2%80%99s_Office_in_Tejgaon%2C_Dhaka_2026-12-14_%28cropped%29.jpg';
+function leaderSec(){
+return `<div class="box leader" id="leaderCard">
+<figure><img src="tarique-rahman.jpg" width="500" height="671" loading="lazy" alt="${t('Tarique Rahman, Prime Minister of Bangladesh|তারেক রহমান, বাংলাদেশের প্রধানমন্ত্রী')}" onerror="this.onerror=null;this.src='${PM_PHOTO}'">
+<figcaption>${t('Photo: Press Information Department, Government of Bangladesh (public domain, via Wikimedia Commons)|ছবি: প্রেস ইনফরমেশন ডিপার্টমেন্ট, বাংলাদেশ সরকার (পাবলিক ডোমেইন, উইকিমিডিয়া কমন্স)')}</figcaption></figure>
+<div>
+<h3>${t('Tarique Rahman|তারেক রহমান')}</h3>
+<p class="role">${t('11th Prime Minister of Bangladesh — in office since 17 February 2026|বাংলাদেশের ১১তম প্রধানমন্ত্রী — দায়িত্বে ২০২৬ সালের ১৭ ফেব্রুয়ারি থেকে')}</p>
+<p>${t('Tarique Rahman, also known as Tarique Zia, is a Bangladeshi politician who has served as the 11th Prime Minister of Bangladesh since 17 February 2026 and as Chairman of the Bangladesh Nationalist Party (BNP). He is the eldest son of former President Ziaur Rahman and former Prime Minister Khaleda Zia. After the fall of the Awami League government in August 2024, his convictions were overturned on appeal, and he returned from exile in late 2025. His party won a landslide victory in the February 2026 general election.|তারেক রহমান (তারেক জিয়া নামেও পরিচিত) একজন বাংলাদেশি রাজনীতিবিদ, যিনি ২০২৬ সালের ১৭ ফেব্রুয়ারি থেকে বাংলাদেশের ১১তম প্রধানমন্ত্রী এবং বাংলাদেশ জাতীয়তাবাদী দলের (বিএনপি) চেয়ারম্যান হিসেবে দায়িত্ব পালন করছেন। তিনি সাবেক রাষ্ট্রপতি জিয়াউর রহমান ও সাবেক প্রধানমন্ত্রী খালেদা জিয়ার জ্যেষ্ঠ পুত্র। ২০২৪ সালের আগস্টে আওয়ামী লীগ সরকারের পতনের পর তার দণ্ড আপিলে বাতিল হয় এবং ২০২৫ সালের শেষদিকে তিনি নির্বাসন থেকে দেশে ফিরে আসেন। ২০২৬ সালের ফেব্রুয়ারির সাধারণ নির্বাচনে তার দল নিরঙ্কুশ বিজয় অর্জন করে।')}</p>
+${table([
+['Office|পদ','Prime Minister of Bangladesh (11th)|বাংলাদেশের প্রধানমন্ত্রী (১১তম)'],
+['In office since|দায়িত্ব গ্রহণ','17 February 2026|১৭ ফেব্রুয়ারি ২০২৬'],
+['Sworn in by|শপথ বাক্য পাঠ করান','President Mohammed Shahabuddin|রাষ্ট্রপতি মোহাম্মদ সাহাবুদ্দিন'],
+['Preceded by|পূর্বসূরি','Muhammad Yunus (Chief Adviser, interim government)|মুহাম্মদ ইউনূস (প্রধান উপদেষ্টা, অন্তর্বর্তী সরকার)'],
+['Political party|রাজনৈতিক দল','Bangladesh Nationalist Party (BNP)|বাংলাদেশ জাতীয়তাবাদী দল (বিএনপি)'],
+['Other role|অন্য দায়িত্ব','Chairman of BNP since 9 January 2026 (acting since 2018)|২০১৮ সাল থেকে ভারপ্রাপ্ত, ৯ জানুয়ারি ২০২৬ থেকে বিএনপির চেয়ারম্যান'],
+['Constituency|সংসদীয় আসন','Dhaka-17|ঢাকা-১৭'],
+['Born|জন্ম','20 November 1968, Dhaka, East Pakistan (now Bangladesh)|২০ নভেম্বর ১৯৬৮, ঢাকা, পূর্ব পাকিস্তান (বর্তমান বাংলাদেশ)'],
+['Parents|পিতা-মাতা','Ziaur Rahman and Khaleda Zia|জিয়াউর রহমান ও খালেদা জিয়া'],
+['Spouse|স্ত্রী','Zubaida Rahman|জোবাইদা রহমান'],
+['Children|সন্তান','Zaima Rahman|জাইমা রহমান'],
+['Education|শিক্ষা','Dhaka Residential Model College; Adamjee Cantonment College|ঢাকা রেসিডেনসিয়াল মডেল কলেজ; আদমজী ক্যান্টনমেন্ট কলেজ']
+])}
+<p><a href="${PM_WIKI}" target="_blank" rel="noopener">${t('Read more on Wikipedia|উইকিপিডিয়ায় আরও পড়ুন')}</a> · <a href="https://www.tariquerahman.info" target="_blank" rel="noopener">${t('Official website|সরকারি ওয়েবসাইট')}</a></p>
+</div></div>`}
 function openFood(i){const x=FOOD[i],m=encodeURIComponent(x[0].split('|')[0]+' near '+x[1].split('|')[0]+', Bangladesh');shown++;
 $('#dbody').innerHTML=`<h2>${x[3]} ${t(x[0])}</h2><p><b>${t(x[1])}</b>: ${t(x[4])}</p><p><a href="https://www.google.com/maps/search/${m}" target="_blank">${t('Find it on Google Maps|Google Maps-এ খুঁজুন')}</a></p>`;
 if(!$('#dlg').open)$('#dlg').showModal()}
@@ -156,7 +191,7 @@ $('#cards').innerHTML=list.map(p=>`<article class="place" data-img="${esc(p[2])}
 document.querySelectorAll('[data-img]').forEach(async el=>{photo(big(await wiki(el.dataset.img)),el)})}
 function render(){
 document.documentElement.lang=lang;
-$('#nav').innerHTML=`<b>Travel Guide Bangladesh</b>`+[['home','Home|হোম'],['explore','Districts|জেলা'],['map','Map|মানচিত্র'],['places','Destinations|গন্তব্য'],['planner','Planner|পরিকল্পনা'],['transport','Transport|যাতায়াত'],['stay','Stay|আবাসন'],['food','Food & culture|খাবার ও সংস্কৃতি'],['safety','Safety|নিরাপত্তা'],['about','About|পরিচিতি']].map(([i,n])=>`<a href="#${i}">${t(n)}</a>`).join('')+`<button id="lang">${lang==='bn'?'English':'বাংলা'}</button>`;
+$('#nav').innerHTML=`<b>Travel Guide Bangladesh</b>`+[['home','Home|হোম'],['explore','Districts|জেলা'],['map','Map|মানচিত্র'],['places','Destinations|গন্তব্য'],['planner','Planner|পরিকল্পনা'],['transport','Transport|যাতায়াত'],['stay','Stay|আবাসন'],['food','Food & culture|খাবার ও সংস্কৃতি'],['safety','Safety|নিরাপত্তা'],['leader','Prime Minister|প্রধানমন্ত্রী'],['about','About|পরিচিতি']].map(([i,n])=>`<a href="#${i}">${t(n)}</a>`).join('')+`<button id="lang">${lang==='bn'?'English':'বাংলা'}</button>`;
 $('#app').innerHTML=`<header class="hero" id="home"><h1>${t('Discover the beauty of Bangladesh|বাংলাদেশের সৌন্দর্য আবিষ্কার করুন')}</h1><p>${t('64 districts, thousands of destinations, endless stories.|৬৪ জেলা, হাজারো গন্তব্য, অফুরন্ত গল্প।')}</p><form id="search"><input id="q" aria-label="search" placeholder="${t('Where do you want to explore?|কোথায় ঘুরতে চান?')}" value="${esc(q)}"><button type="button" data-go class="primary">${t('Search|খুঁজুন')}</button></form></header><div class="stats">${[[8,'Divisions|বিভাগ'],[64,'Districts|জেলা'],[P.length,'Destinations|গন্তব্য'],[FOOD.length,'Foods|খাবার']].map(([n,l])=>`<div><b>${n.toLocaleString(lang==='bn'?'bn-BD':'en-US')}</b>${t(l)}</div>`).join('')}</div>`
 +sec('explore','8 divisions, 64 districts|৮ বিভাগ, ৬৪ জেলা',btns(DIV.map((d,i)=>[i,d[0]]),div,'div')+`<div class="grid">${DIV[div][1].split(',').map(d=>`<button data-district="${esc(d)}">${t(d)}</button>`).join('')}</div>`)
 +mapSec()
@@ -166,6 +201,7 @@ $('#app').innerHTML=`<header class="hero" id="home"><h1>${t('Discover the beauty
 +sec('stay','Accommodation|থাকার জায়গা',`<p>${t('Pick a place and a type to search on Google Maps. Check price and approval status with the property.|জায়গা ও ধরন বেছে Google Maps-এ খুঁজুন। ভাড়া ও অনুমোদন প্রতিষ্ঠান থেকে যাচাই করুন।')}</p><form id="hotel" class="row"><input name="w" required placeholder="${t('District or place|জেলা বা জায়গা')}"><select name="k">${['Hotels|হোটেল','Resorts|রিসোর্ট','Motels|মোটেল','Guest houses|গেস্ট হাউস','Homestays|হোমস্টে','Government rest houses|সরকারি রেস্ট হাউস'].map(k=>`<option value="${k.split('|')[0]}">${t(k)}</option>`).join('')}</select><button type="button" data-go class="primary">${t('Search map|ম্যাপে খুঁজুন')}</button></form>`)
 +sec('food','Food, culture and festivals|খাবার, সংস্কৃতি ও উৎসব',foodSec()+'<br><h2>'+t('Festivals|উৎসব')+'</h2>'+boxes([['Pohela Boishakh|পহেলা বৈশাখ','Bengali New Year, mid-April.|বাংলা নববর্ষ, এপ্রিলের মাঝামাঝি।'],['Boishabi|বৈসাবি','Hill communities’ new year festivals, April.|পাহাড়ি জনগোষ্ঠীর বর্ষবরণ উৎসব, এপ্রিল।'],['Jabbar’s Boli Khela|জব্বারের বলীখেলা','Traditional wrestling and fair in Chattogram, April.|চট্টগ্রামের ঐতিহ্যবাহী কুস্তি ও মেলা, এপ্রিল।'],['Nabanna|নবান্ন','Harvest festival, mid-November.|ফসল কাটার উৎসব, অগ্রহায়ণে।'],['Rash Mela|রাস মেলা','Held around the autumn full moon; dates change yearly.|কার্তিক পূর্ণিমায়; তারিখ প্রতি বছর বদলায়।'],['Lalon Festival|লালন উৎসব','In Kushtia, in spring and autumn.|কুষ্টিয়ায়, বসন্ত ও শরতে।']]))
 +sec('safety','Safety and emergencies|নিরাপত্তা ও জরুরি সেবা',`<div class="row">${[['999','National emergency|জাতীয় জরুরি সেবা'],['333','Government information|সরকারি তথ্য'],['16263','Health line|স্বাস্থ্য বাতায়ন']].map(([n,l])=>`<a class="box" href="tel:${n}"><b>${n}</b> ${t(l)}</a>`).join('')}</div>`+boxes([['Sea|সমুদ্র','Follow flags and lifeguards. Do not swim at ebb tide.|লাল-হলুদ পতাকা ও লাইফগার্ডের নির্দেশ মানুন। ভাটার সময় নামবেন না।'],['Hills|পাহাড়','Check entry restrictions and take a local guide.|প্রবেশ বিধিনিষেধ জেনে নিন, স্থানীয় গাইড নিন।'],['Forests & rivers|বন ও নদী','Get permits, wear life jackets, watch weather warnings.|অনুমতি নিন, লাইফ জ্যাকেট পরুন, আবহাওয়া সতর্কতা দেখুন।']]))
++sec('leader','Prime Minister of Bangladesh|বাংলাদেশের প্রধানমন্ত্রী',leaderSec())
 +sec('about','Official sources and about|সরকারি সূত্র ও পরিচিতি',`<p>${t('Tourism Board|ট্যুরিজম বোর্ড')}: <a href="https://tourismboard.gov.bd" target="_blank">tourismboard.gov.bd</a><br>${t('Parjatan Corporation|পর্যটন করপোরেশন')}: <a href="https://parjatan.gov.bd" target="_blank">parjatan.gov.bd</a><br>${t('Visa|ভিসা')}: <a href="https://visa.gov.bd" target="_blank">visa.gov.bd</a></p>`)
 +`<footer>${t('A private concept website, not an official government portal. Verify fares, hours, restrictions and contacts before travel. Photos and summaries: Wikipedia / Wikimedia Commons.|এটি একটি বেসরকারি ধারণামূলক ওয়েবসাইট, সরকারি পোর্টাল নয়। ভ্রমণের আগে ভাড়া, সময়, বিধিনিষেধ ও নম্বর যাচাই করুন। ছবি ও বিবরণ: Wikipedia / Wikimedia Commons।')}</footer>`;
 cards();
