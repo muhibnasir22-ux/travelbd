@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Guide Bangladesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8f6;--card:#fff;--ink:#10201d;--river:#0b4f4a;--red:#c92a3a;--gold:#f0b429;--line:#d5e0db}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1917;--card:#152522;--ink:#e8f1ee;--river:#1d6d65;--line:#2b423d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hind Siliguri",system-ui,sans-serif}
+h1,h2,h3{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.3;margin:0 0 .5em}
+h2{font-size:2rem}a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--river);color:#fff;display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 4vw;align-items:center}
+nav b{margin-right:auto;font-size:1.15rem}nav a{text-decoration:none;font-size:.95rem}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 14px}
+button{cursor:pointer}button.on,.primary{background:var(--red);color:#fff;border-color:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8vh 6vw;color:#fff;background:var(--river) center/cover}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch;margin:0}
+.hero form{display:flex;gap:8px;max-width:560px}.hero input{flex:1;min-width:0}
+section{padding:56px 6vw}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.place{position:relative;height:290px;border-radius:120px 120px 12px 12px;overflow:hidden;background:linear-gradient(#2f8f5b,#0b4f4a) center/cover;color:#fff}
+.place .open{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 45%,#000c);border:0;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.place .heart{position:absolute;right:14px;bottom:14px;border-radius:50%;padding:4px 10px;color:var(--red)}
+.open strong{font-size:1.2rem;padding-right:40px}
+dialog{width:min(760px,94vw);max-height:90vh;border:0;border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}dialog img{width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+iframe{width:100%;height:300px;border:0;border-radius:10px}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+footer{background:var(--river);color:#fff;padding:32px 6vw}
+.hero{min-height:88vh;background-position:center bottom;text-shadow:0 2px 12px #0009;justify-content:center;align-items:center;text-align:center}
+.hero h1{max-width:18ch}.hero form{width:100%;margin-top:12px;background:#fff3;backdrop-filter:blur(8px);padding:8px;border-radius:50px}
+.hero input,.hero button{border-radius:40px;text-shadow:none}
+nav{background:linear-gradient(90deg,#063b37,#0b6158);box-shadow:0 4px 18px #0003}nav a:hover{color:var(--gold)}
+button{border-radius:30px;transition:transform .15s,background .15s}button:hover{transform:translateY(-2px);border-color:var(--gold)}
+section{padding:72px 6vw}section:nth-of-type(even){background:color-mix(in srgb,var(--river) 9%,var(--bg))}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin-bottom:28px}section>.row{justify-content:center}
+.grid{gap:24px}.place{height:340px;box-shadow:0 14px 28px #0003;transition:transform .25s}.place:hover{transform:translateY(-8px)}
+.place .open{border-radius:0;transform:none}.box{box-shadow:0 8px 22px #0001}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}nav b{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#prog{position:fixed;top:0;left:0;height:4px;background:var(--gold);z-index:9;width:0}
+#top{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--red);color:#fff;width:46px;height:46px;border-radius:50%;padding:0;font-size:1.3rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#10201d;color:#fff;padding:10px 20px;border-radius:30px;z-index:8;opacity:0;pointer-events:none;transition:opacity .3s}#toast.show{opacity:1}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 56px;padding:24px;background:var(--card);border-bottom:1px solid var(--line)}.stats div{text-align:center}.stats b{display:block;font-size:2rem;color:var(--red);line-height:1.3}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;max-width:960px;margin:auto}
+.mapwrap svg{width:100%;height:auto;background:#bfe0e8;border-radius:20px;box-shadow:0 14px 30px #0002}
+.pin{cursor:pointer;stroke:#fff;stroke-width:1.5}.pin:hover,.pin:focus{r:12px;stroke:#10201d}.dim{opacity:.2}
+.food{padding:0;overflow:hidden;text-align:center;transition:transform .25s}.food:hover{transform:translateY(-8px) rotate(-1deg)}
+.plate{height:150px;display:grid;place-items:center}.plate span{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:#fff;border:9px double #d9d2c3;font-size:3.2rem;box-shadow:0 10px 18px #0004}
+.food h3{margin:14px 10px 2px}.food p{margin:0 14px 10px}.food button{margin-bottom:16px}
+@media(max-width:700px){.mapwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="prog"></div><button id="top" aria-label="top">↑</button><div id="toast" role="status"></div>
+<nav id="nav"></nav>
+<main id="app"></main>
+<dialog id="dlg"><button id="close">✕</button><div id="dbody"></div></dialog>
+<script>
+let lang='bn',cat='all',div=0,tab=0,days=[],q='';
+let saved=[];try{saved=JSON.parse(localStorage.getItem('tgb')||'[]')}catch(e){}
+const $=s=>document.querySelector(s);
+const t=s=>{const p=s.split('|');return lang==='bn'?(p[1]||p[0]):p[0]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DIV=[
+['Dhaka|ঢাকা','Dhaka|ঢাকা,Faridpur|ফরিদপুর,Gazipur|গাজীপুর,Gopalganj|গোপালগঞ্জ,Kishoreganj|কিশোরগঞ্জ,Madaripur|মাদারীপুর,Manikganj|মানিকগঞ্জ,Munshiganj|মুন্সীগঞ্জ,Narayanganj|নারায়ণগঞ্জ,Narsingdi|নরসিংদী,Rajbari|রাজবাড়ী,Shariatpur|শরীয়তপুর,Tangail|টাঙ্গাইল'],
+['Chattogram|চট্টগ্রাম','Bandarban|বান্দরবান,Brahmanbaria|ব্রাহ্মণবাড়িয়া,Chandpur|চাঁদপুর,Chittagong|চট্টগ্রাম,Comilla|কুমিল্লা,Cox\'s Bazar|কক্সবাজার,Feni|ফেনী,Khagrachhari|খাগড়াছড়ি,Lakshmipur|লক্ষ্মীপুর,Noakhali|নোয়াখালী,Rangamati Hill|রাঙ্গামাটি'],
+['Rajshahi|রাজশাহী','Bogra|বগুড়া,Joypurhat|জয়পুরহাট,Naogaon|নওগাঁ,Natore|নাটোর,Chapai Nawabganj|চাঁপাইনবাবগঞ্জ,Pabna|পাবনা,Rajshahi|রাজশাহী,Sirajganj|সিরাজগঞ্জ'],
+['Khulna|খুলনা','Bagerhat|বাগেরহাট,Chuadanga|চুয়াডাঙ্গা,Jessore|যশোর,Jhenaidah|ঝিনাইদহ,Khulna|খুলনা,Kushtia|কুষ্টিয়া,Magura|মাগুরা,Meherpur|মেহেরপুর,Narail|নড়াইল,Satkhira|সাতক্ষীরা'],
+['Barishal|বরিশাল','Barguna|বরগুনা,Barisal|বরিশাল,Bhola|ভোলা,Jhalokati|ঝালকাঠি,Patuakhali|পটুয়াখালী,Pirojpur|পিরোজপুর'],
+['Sylhet|সিলেট','Habiganj|হবিগঞ্জ,Moulvibazar|মৌলভীবাজার,Sunamganj|সুনামগঞ্জ,Sylhet|সিলেট'],
+['Rangpur|রংপুর','Dinajpur|দিনাজপুর,Gaibandha|গাইবান্ধা,Kurigram|কুড়িগ্রাম,Lalmonirhat|লালমনিরহাট,Nilphamari|নীলফামারী,Panchagarh|পঞ্চগড়,Rangpur|রংপুর,Thakurgaon|ঠাকুরগাঁও'],
+['Mymensingh|ময়মনসিংহ','Jamalpur|জামালপুর,Mymensingh|ময়মনসিংহ,Netrokona|নেত্রকোণা,Sherpur|শেরপুর']];
+const CATS={all:'All|সব',beach:'Beaches|সমুদ্রসৈকত',hill:'Hills|পাহাড়',forest:'Forests|বন',water:'Rivers & falls|নদী, হাওর ও ঝরনা',island:'Islands|দ্বীপ',history:'History|ঐতিহাসিক',religion:'Religious|ধর্মীয়',saved:'Wishlist|পছন্দের তালিকা'};
+// name | bn, category, Wikipedia title
+const P=[
+["Cox's Bazar|কক্সবাজার",'beach',"Cox's Bazar Beach"],['Kuakata|কুয়াকাটা','beach','Kuakata'],
+['Sajek Valley|সাজেক ভ্যালি','hill','Sajek Valley'],['Nilgiri|নীলগিরি','hill','Bandarban District'],
+['Sundarbans|সুন্দরবন','forest','Sundarbans'],['Lawachara|লাউয়াছড়া','forest','Lawachara National Park'],
+['Ratargul|রাতারগুল','forest','Ratargul Swamp Forest'],['Jaflong|জাফলং','water','Jaflong'],
+['Tanguar Haor|টাঙ্গুয়ার হাওর','water','Tanguar Haor'],['Nafakhum|নাফাখুম','water','Nafakhum'],
+["Saint Martin's|সেন্টমার্টিন",'island',"St. Martin's Island"],['Nijhum Dwip|নিঝুম দ্বীপ','island','Nijhum Dwip'],
+['Lalbagh Fort|লালবাগ কেল্লা','history','Lalbagh Fort'],['Paharpur|পাহাড়পুর','history','Somapura Mahavihara'],
+['Mahasthangarh|মহাস্থানগড়','history','Mahasthangarh'],['National Museum|জাতীয় জাদুঘর','history','Bangladesh National Museum'],
+['Sixty Dome Mosque|ষাট গম্বুজ মসজিদ','religion','Sixty Dome Mosque'],['Kantajew Temple|কান্তজিউ মন্দির','religion','Kantajew Temple']];
+function art(c,i=0){
+const sky=[['#ff9a62','#ffd68a'],['#4a7fc1','#bfe3f5'],['#6b4c8f','#f6a58a'],['#1d8a8a','#d5f2d0']][i%4];
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,P2=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const tree=(x,y,s)=>R(x-3,y,6,s,'#4a3424')+`<circle cx="${x}" cy="${y}" r="${s*.7}" fill="#12533a"/>`;
+const boat=P2('M250 440q55 30 120 0q-60 8-120 0z','#3a1f14')+P2('M300 438v-55q45 20 42 50z','#c92a3a');
+const water=R(0,330,600,270,'#14707a')+P2('M40 380h90M420 410h110M150 500h130M380 540h90','none').replace('fill="none"','stroke="#ffffff66" stroke-width="4" fill="none"');
+const land={beach:water+P2('M0 500q250-70 600 30v70H0z','#e9c98b')+boat,
+hill:P2('M0 370L150 190 300 370 440 220 600 380V600H0z','#4f8a6a')+P2('M0 440q150-130 300-20t300-30v210H0z','#1f6148')+P2('M0 530q200-80 600 10v60H0z','#0f4434'),
+forest:water+[40,100,170,430,500,560].map((x,k)=>tree(x,300-k%3*30,75)).join(''),
+water:P2('M0 340q150-100 300 0t300-10v30H0z','#2f7d54')+water+boat,
+island:water+P2('M90 430q210-110 420 0z','#e9c98b')+tree(250,300,85)+tree(350,330,65),
+history:R(0,430,600,170,'#2f7d54')+R(110,300,380,140,'#a8452f')+P2('M190 300a110 100 0 01220 0z','#c0583a')+[150,230,330,410].map(x=>P2(`M${x} 440v-70a20 20 0 0140 0v70z`,'#4a1f18')).join('')};
+land.religion=land.history+[115,485].map(x=>`<circle cx="${x}" cy="285" r="28" fill="#c0583a"/>`).join('');
+return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".65" stop-color="${sky[1]}"/></linearGradient></defs>${R(0,0,600,600,'url(#g)')}<circle cx="${120+i*97%360}" cy="140" r="48" fill="#fff0b3"/>${land[c]||land.water}</svg>`)}
+function photo(u,el,shade){if(!u)return;const im=new Image();im.onload=()=>el.style.backgroundImage=(shade?'linear-gradient(#0003,#0009),':'')+`url("${u}")`;im.src=u}
+const LL=[
+'23.81,90.41 23.61,89.84 24,90.42 23.01,89.83 24.44,90.78 23.16,90.19 23.86,90 23.54,90.53 23.62,90.5 23.92,90.72 23.76,89.64 23.22,90.35 24.25,89.92',
+'22.2,92.22 23.96,91.11 23.23,90.67 22.36,91.78 23.46,91.18 21.45,91.97 23.02,91.4 23.12,91.98 22.94,90.83 22.87,91.1 22.65,92.17',
+'24.85,89.37 25.1,89.02 24.8,88.95 24.41,88.99 24.6,88.27 24,89.23 24.37,88.6 24.45,89.7',
+'22.66,89.79 23.64,88.84 23.17,89.21 23.54,89.17 22.82,89.54 23.9,89.12 23.49,89.42 23.76,88.63 23.17,89.5 22.72,89.07',
+'22.16,90.12 22.7,90.37 22.69,90.65 22.64,90.2 22.36,90.33 22.58,89.97',
+'24.38,91.42 24.48,91.77 25.07,91.4 24.9,91.87',
+'25.63,88.64 25.33,89.53 25.81,89.64 25.92,89.45 25.93,88.86 26.34,88.55 25.74,89.28 26.03,88.46',
+'24.94,89.94 24.75,90.41 24.88,90.73 25.02,90.02'];
+const OUT='88.45,26.6 88.8,26.25 89.1,26.4 89.4,26 89.85,26 89.83,25.3 90.4,25.15 91.2,25.2 92,25.18 92.45,24.95 92.2,24.5 91.9,24.15 91.35,24.1 91.2,23.6 91.35,23.1 91.55,23 91.8,23.3 92,23.65 92.35,23.65 92.6,22.9 92.65,21.95 92.35,20.75 92.1,21.2 91.9,21.8 91.75,22.3 91.4,22.75 90.9,22.6 90.6,22.1 90.1,21.85 89.5,21.75 89.05,21.7 88.95,22.2 88.9,23 88.55,23.65 88.75,23.95 88.7,24.3 88.05,24.65 88.15,24.95 88.45,25.2 88.9,25.2 88.5,25.55 88.1,25.8 88.15,26';
+const COL=['#c92a3a','#1f7a4d','#c77700','#6b4c9a','#1769aa','#0e8c86','#b0487f','#6d5a2f'];
+const XY=(lon,lat)=>[Math.round((lon-87.9)*100),Math.round((26.75-lat)*108)];
+let md=-1,ft='all';
+function mapSec(){
+const pins=DIV.map((d,i)=>d[1].split(',').map((n,j)=>{const [la,lo]=LL[i].split(' ')[j].split(',');const [x,y]=XY(+lo,+la);return `<circle class="pin ${md>=0&&md!==i?'dim':''}" cx="${x}" cy="${y}" r="8" fill="${COL[i]}" data-pin="${esc(n)}" tabindex="0" role="button" aria-label="${esc(t(n))}"><title>${esc(t(n))}</title></circle>`}).join('')).join('');
+const side=md<0?t('Pick a division to highlight it, or tap any dot to open that district.|বিভাগ বেছে নিন, অথবা যেকোনো বিন্দুতে চাপ দিয়ে জেলা দেখুন।'):DIV[md][1].split(',').map(n=>`<button data-district="${esc(n)}">${t(n)}</button>`).join(' ');
+return sec('map','Map of Bangladesh|বাংলাদেশের মানচিত্র',`<div class="mapwrap"><svg viewBox="0 0 490 660" aria-label="Bangladesh map"><polygon points="${OUT.split(' ').map(p=>XY(...p.split(',').map(Number)).join(',')).join(' ')}" fill="#e4f0d5" stroke="#2f7d54" stroke-width="3"/>${pins}<text x="240" y="640" fill="#14505a">${t('Bay of Bengal|বঙ্গোপসাগর')}</text></svg><div><div class="row">${[[-1,['All|সব']],...DIV.map((d,i)=>[i,d])].map(([i,d])=>`<button data-md="${i}" class="${md===i?'on':''}">${i<0?'':`<span style="color:${md===i?'#fff':COL[i]}">●</span> `}${t(d[0])}</button>`).join('')}</div><p id="tip" aria-live="polite"></p><div class="box">${side}</div><small>${t('Outline and dot positions are approximate.|সীমারেখা ও বিন্দুর অবস্থান আনুমানিক।')}</small></div></div>`)}
+const FOOD=[
+['Kacchi biryani|কাচ্চি বিরিয়ানি','Dhaka|ঢাকা','s','🍛','Marinated mutton and rice cooked together in a sealed pot.|মশলা মাখানো খাসির মাংস ও চাল একসাথে দমে রান্না।'],
+['Bakarkhani|বাকরখানি','Dhaka|ঢাকা','s','🫓','Crisp layered flatbread of Old Dhaka.|পুরান ঢাকার মচমচে স্তরযুক্ত রুটি।'],
+['Mezban beef|মেজবানি মাংস','Chattogram|চট্টগ্রাম','s','🍲','Spicy beef served at community feasts.|সামাজিক ভোজে পরিবেশিত ঝাল গরুর মাংস।'],
+['Shorshe ilish|সর্ষে ইলিশ','Padma region|পদ্মা অঞ্চল','s','🐟','Hilsa cooked in mustard paste.|সরিষা বাটায় রান্না করা ইলিশ।'],
+['Satkora beef|সাতকরা গোশত','Sylhet|সিলেট','s','🍋','Beef with a sharp, fragrant local citrus.|সুগন্ধি টক সাতকরা দিয়ে রান্না মাংস।'],
+['Chui jhal|চুই ঝাল','Khulna|খুলনা','s','🌶️','Meat cooked with the peppery chui stem.|চুই গাছের ঝাল কাণ্ড দিয়ে রান্না মাংস।'],
+['Rasmalai|রসমালাই','Cumilla|কুমিল্লা','d','🍮','Soft cheese balls in thickened milk.|ঘন দুধে ডোবানো নরম ছানার গোল্লা।'],
+['Bogura doi|বগুড়ার দই','Bogura|বগুড়া','d','🥣','Sweet yogurt set in clay pots.|মাটির পাত্রে জমানো মিষ্টি দই।'],
+['Kachagolla|কাঁচাগোল্লা','Natore|নাটোর','d','🍡','A soft fresh cheese sweet.|টাটকা ছানার নরম মিষ্টি।'],
+['Chamcham|চমচম','Tangail|টাঙ্গাইল','d','🍬','Porabari’s famous syrupy sweet.|পোড়াবাড়ির বিখ্যাত রসালো মিষ্টি।'],
+['Monda|মণ্ডা','Muktagacha|মুক্তাগাছা','d','🍪','A flat milk sweet with a long history.|দীর্ঘ ঐতিহ্যের চ্যাপ্টা ছানার মিষ্টি।'],
+['Coconut naru|নারকেল নাড়ু','Noakhali|নোয়াখালী','d','🥥','Coconut and molasses balls.|নারকেল ও গুড়ের নাড়ু।']];
+function foodSec(){const g=['#f6b93b,#e55039','#38ada9,#0a3d62','#f8a5c2,#786fa6','#b8e994,#079992'];
+return btns([['all','All|সব'],['s','Savoury|ঝাল খাবার'],['d','Sweets|মিষ্টি']],ft,'ft')+`<div class="row"><button id="lucky">🎲 ${t('Surprise me|একটি বেছে দিন')}</button></div><div class="grid">${FOOD.map((x,i)=>ft!=='all'&&x[2]!==ft?'':`<article class="box food"><div class="plate" style="background:linear-gradient(135deg,${g[i%4]})"><span>${x[3]}</span></div><h3>${t(x[0])}</h3><p><b>${t(x[1])}</b><br>${t(x[4])}</p><button data-food="${i}">${t('Where to try|কোথায় খাবেন')}</button></article>`).join('')}</div>`}
+function openFood(i){const x=FOOD[i],m=encodeURIComponent(x[0].split('|')[0]+' near '+x[1].split('|')[0]+', Bangladesh');shown++;
+$('#dbody').innerHTML=`<h2>${x[3]} ${t(x[0])}</h2><p><b>${t(x[1])}</b>: ${t(x[4])}</p><p><a href="https://www.google.com/maps/search/${m}" target="_blank">${t('Find it on Google Maps|Google Maps-এ খুঁজুন')}</a></p>`;
+if(!$('#dlg').open)$('#dlg').showModal()}
+let timer;function toast(m){$('#toast').textContent=m;$('#toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',1800)}
+const cache={};
+function wiki(title){return cache[title]||(cache[title]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[title];return null}))}
+const big=d=>d&&d.thumbnail?d.thumbnail.source:'';
+const sec=(id,h,body)=>`<section id="${id}"><h2>${t(h)}</h2>${body}</section>`;
+const btns=(arr,cur,attr)=>`<div class="row">${arr.map(([k,v])=>`<button data-${attr}="${k}" class="${k==cur?'on':''}">${t(v)}</button>`).join('')}</div>`;
+const table=rows=>`<table>${rows.map(r=>`<tr><td><b>${t(r[0])}</b></td><td>${t(r[1])}</td></tr>`).join('')}</table>`;
+const boxes=a=>`<div class="grid">${a.map(([h,p])=>`<div class="box"><h3>${t(h)}</h3>${t(p)}</div>`).join('')}</div>`;
+const TR=[['Bus|বাস','Buy from operator counters or official sites. Confirm fare and time before travel.|অপারেটরের কাউন্টার বা অফিসিয়াল সাইট থেকে টিকিট নিন। যাত্রার আগে ভাড়া ও সময় যাচাই করুন।'],
+['Train|ট্রেন','Bangladesh Railway e-ticketing: <a href="https://eticket.railway.gov.bd" target="_blank">eticket.railway.gov.bd</a>|বাংলাদেশ রেলওয়ের ই-টিকিট: <a href="https://eticket.railway.gov.bd" target="_blank">eticket.railway.gov.bd</a>'],
+['Air|বিমান','Domestic airports include Dhaka, Chattogram, Cox\'s Bazar, Sylhet, Jashore, Saidpur, Rajshahi and Barishal.|অভ্যন্তরীণ বিমানবন্দর: ঢাকা, চট্টগ্রাম, কক্সবাজার, সিলেট, যশোর, সৈয়দপুর, রাজশাহী, বরিশাল।'],
+['Waterways|নৌপথ','Launches link Dhaka (Sadarghat) with southern districts. Check weather signals first.|ঢাকার সদরঘাট থেকে দক্ষিণাঞ্চলে লঞ্চ চলে। আগে আবহাওয়ার সংকেত দেখুন।']];
+function cards(){
+const list=P.filter(p=>(cat==='all'||(cat==='saved'?saved.includes(p[2]):p[1]===cat))&&(p[0]+p[2]).toLowerCase().includes(q.toLowerCase()));
+$('#cards').innerHTML=list.map(p=>`<article class="place" data-img="${esc(p[2])}" style="background-image:url(&quot;${art(p[1],P.indexOf(p))}&quot;)"><button class="open" data-place="${P.indexOf(p)}"><strong>${t(p[0])}</strong><span>${t(CATS[p[1]])}</span></button><button class="heart" data-save="${esc(p[2])}" aria-label="wishlist">${saved.includes(p[2])?'♥':'♡'}</button></article>`).join('')||`<p>${t('No places here yet. Choose "All" or try another word.|কিছু পাওয়া যায়নি। "সব" চাপুন বা অন্য শব্দ লিখুন।')}</p>`;
+document.querySelectorAll('[data-img]').forEach(async el=>{photo(big(await wiki(el.dataset.img)),el)})}
+function render(){
+document.documentElement.lang=lang;
+$('#nav').innerHTML=`<b>Travel Guide Bangladesh</b>`+[['home','Home|হোম'],['explore','Districts|জেলা'],['map','Map|মানচিত্র'],['places','Destinations|গন্তব্য'],['planner','Planner|পরিকল্পনা'],['transport','Transport|যাতায়াত'],['stay','Stay|আবাসন'],['food','Food & culture|খাবার ও সংস্কৃতি'],['safety','Safety|নিরাপত্তা'],['about','About|পরিচিতি']].map(([i,n])=>`<a href="#${i}">${t(n)}</a>`).join('')+`<button id="lang">${lang==='bn'?'English':'বাংলা'}</button>`;
+$('#app').innerHTML=`<header class="hero" id="home"><h1>${t('Discover the beauty of Bangladesh|বাংলাদেশের সৌন্দর্য আবিষ্কার করুন')}</h1><p>${t('64 districts, thousands of destinations, endless stories.|৬৪ জেলা, হাজারো গন্তব্য, অফুরন্ত গল্প।')}</p><form id="search"><input id="q" aria-label="search" placeholder="${t('Where do you want to explore?|কোথায় ঘুরতে চান?')}" value="${esc(q)}"><button type="button" data-go class="primary">${t('Search|খুঁজুন')}</button></form></header><div class="stats">${[[8,'Divisions|বিভাগ'],[64,'Districts|জেলা'],[P.length,'Destinations|গন্তব্য'],[FOOD.length,'Foods|খাবার']].map(([n,l])=>`<div><b>${n.toLocaleString(lang==='bn'?'bn-BD':'en-US')}</b>${t(l)}</div>`).join('')}</div>`
++sec('explore','8 divisions, 64 districts|৮ বিভাগ, ৬৪ জেলা',btns(DIV.map((d,i)=>[i,d[0]]),div,'div')+`<div class="grid">${DIV[div][1].split(',').map(d=>`<button data-district="${esc(d)}">${t(d)}</button>`).join('')}</div>`)
++mapSec()
++sec('places','Popular destinations|জনপ্রিয় গন্তব্য',btns(Object.entries(CATS),cat,'cat')+'<div class="grid" id="cards"></div>')
++sec('planner','Plan your trip|ভ্রমণ পরিকল্পনা',`<form id="plan" class="box row"><label>${t('From|কোথা থেকে')} <input name="from" value="${t('Dhaka|ঢাকা')}" required></label><label>${t('To|গন্তব্য')} <select name="to">${P.map((p,i)=>`<option value="${i}">${t(p[0])}</option>`).join('')}</select></label><label>${t('Start date|শুরুর তারিখ')} <input type="date" name="date" required></label><label>${t('Days|দিন')} <input type="number" name="days" min="1" max="14" value="3" required></label><label>${t('People|জন')} <input type="number" name="n" min="1" max="50" value="2" required></label><label>${t('Style|ধরন')} <select name="s"><option value="1500">${t('Budget|সাশ্রয়ী')}</option><option value="3500">${t('Comfort|মাঝারি')}</option><option value="8000">${t('Luxury|বিলাসী')}</option></select></label><button type="button" data-go class="primary">${t('Make plan|পরিকল্পনা তৈরি করুন')}</button></form><div id="result" aria-live="polite"></div>`)
++sec('transport','Getting around|যাতায়াত',btns(TR.map((x,i)=>[i,x[0]]),tab,'tab')+`<div class="box">${t(TR[tab][1])}</div>`)
++sec('stay','Accommodation|থাকার জায়গা',`<p>${t('Pick a place and a type to search on Google Maps. Check price and approval status with the property.|জায়গা ও ধরন বেছে Google Maps-এ খুঁজুন। ভাড়া ও অনুমোদন প্রতিষ্ঠান থেকে যাচাই করুন।')}</p><form id="hotel" class="row"><input name="w" required placeholder="${t('District or place|জেলা বা জায়গা')}"><select name="k">${['Hotels|হোটেল','Resorts|রিসোর্ট','Motels|মোটেল','Guest houses|গেস্ট হাউস','Homestays|হোমস্টে','Government rest houses|সরকারি রেস্ট হাউস'].map(k=>`<option value="${k.split('|')[0]}">${t(k)}</option>`).join('')}</select><button type="button" data-go class="primary">${t('Search map|ম্যাপে খুঁজুন')}</button></form>`)
++sec('food','Food, culture and festivals|খাবার, সংস্কৃতি ও উৎসব',foodSec()+'<br><h2>'+t('Festivals|উৎসব')+'</h2>'+boxes([['Pohela Boishakh|পহেলা বৈশাখ','Bengali New Year, mid-April.|বাংলা নববর্ষ, এপ্রিলের মাঝামাঝি।'],['Boishabi|বৈসাবি','Hill communities’ new year festivals, April.|পাহাড়ি জনগোষ্ঠীর বর্ষবরণ উৎসব, এপ্রিল।'],['Jabbar’s Boli Khela|জব্বারের বলীখেলা','Traditional wrestling and fair in Chattogram, April.|চট্টগ্রামের ঐতিহ্যবাহী কুস্তি ও মেলা, এপ্রিল।'],['Nabanna|নবান্ন','Harvest festival, mid-November.|ফসল কাটার উৎসব, অগ্রহায়ণে।'],['Rash Mela|রাস মেলা','Held around the autumn full moon; dates change yearly.|কার্তিক পূর্ণিমায়; তারিখ প্রতি বছর বদলায়।'],['Lalon Festival|লালন উৎসব','In Kushtia, in spring and autumn.|কুষ্টিয়ায়, বসন্ত ও শরতে।']]))
++sec('safety','Safety and emergencies|নিরাপত্তা ও জরুরি সেবা',`<div class="row">${[['999','National emergency|জাতীয় জরুরি সেবা'],['333','Government information|সরকারি তথ্য'],['16263','Health line|স্বাস্থ্য বাতায়ন']].map(([n,l])=>`<a class="box" href="tel:${n}"><b>${n}</b> ${t(l)}</a>`).join('')}</div>`+boxes([['Sea|সমুদ্র','Follow flags and lifeguards. Do not swim at ebb tide.|লাল-হলুদ পতাকা ও লাইফগার্ডের নির্দেশ মানুন। ভাটার সময় নামবেন না।'],['Hills|পাহাড়','Check entry restrictions and take a local guide.|প্রবেশ বিধিনিষেধ জেনে নিন, স্থানীয় গাইড নিন।'],['Forests & rivers|বন ও নদী','Get permits, wear life jackets, watch weather warnings.|অনুমতি নিন, লাইফ জ্যাকেট পরুন, আবহাওয়া সতর্কতা দেখুন।']]))
++sec('about','Official sources and about|সরকারি সূত্র ও পরিচিতি',`<p>${t('Tourism Board|ট্যুরিজম বোর্ড')}: <a href="https://tourismboard.gov.bd" target="_blank">tourismboard.gov.bd</a><br>${t('Parjatan Corporation|পর্যটন করপোরেশন')}: <a href="https://parjatan.gov.bd" target="_blank">parjatan.gov.bd</a><br>${t('Visa|ভিসা')}: <a href="https://visa.gov.bd" target="_blank">visa.gov.bd</a></p>`)
++`<footer>${t('A private concept website, not an official government portal. Verify fares, hours, restrictions and contacts before travel. Photos and summaries: Wikipedia / Wikimedia Commons.|এটি একটি বেসরকারি ধারণামূলক ওয়েবসাইট, সরকারি পোর্টাল নয়। ভ্রমণের আগে ভাড়া, সময়, বিধিনিষেধ ও নম্বর যাচাই করুন। ছবি ও বিবরণ: Wikipedia / Wikimedia Commons।')}</footer>`;
+cards();
+$('#home').style.backgroundImage=`linear-gradient(#0002,#0005),url("${art('water',0)}")`;
+wiki("Cox's Bazar Beach").then(d=>photo(big(d),$('#home'),true))}
+let shown=0;
+async function openInfo(name,title,place){
+const id=++shown,m=encodeURIComponent(place+', Bangladesh');
+$('#dbody').innerHTML=`<h2>${esc(name)}</h2><div id="info">${t('Loading…|লোড হচ্ছে…')}</div><p>${['Attractions|দর্শনীয় স্থান','Hotels|হোটেল','Restaurants|রেস্তোরাঁ','Hospitals|হাসপাতাল','Police station|থানা','Fire service|ফায়ার সার্ভিস','Bus terminal|বাস টার্মিনাল','Railway station|রেল স্টেশন','ATM|এটিএম'].map(k=>`<a href="https://www.google.com/maps/search/${encodeURIComponent(k.split('|')[0])}+near+${m}" target="_blank">${t(k)}</a>`).join(' | ')}</p><iframe title="map" src="https://maps.google.com/maps?q=${m}&output=embed"></iframe>`;
+if(!$('#dlg').open)$('#dlg').showModal();
+const d=await wiki(title);if(id!==shown)return;
+$('#info').innerHTML=d?`${big(d)?`<img src="${esc(big(d))}" alt="${esc(name)}">`:''}<p lang="en">${esc(d.extract||'')}</p><a href="${esc(d.content_urls.desktop.page)}" target="_blank">Wikipedia</a>`:t('Details could not load. Check your internet connection.|তথ্য লোড হয়নি। ইন্টারনেট সংযোগ দেখুন।')}
+document.addEventListener('click',e=>{
+const pin=e.target.closest('[data-pin]');if(pin){const n=pin.dataset.pin,k=n.split('|')[0];openInfo(t(n),k+' District',k+' District');return}
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id==='top')window.scrollTo({top:0,behavior:'smooth'});
+else if(b.id==='lucky')openFood(Math.floor(Math.random()*FOOD.length));
+else if(d.food!==undefined)openFood(+d.food);
+else if(d.ft){ft=d.ft;render()}
+else if(d.md!==undefined){md=+d.md;render()}
+else if(d.go!==undefined)submit(b.closest('form'));
+else if(b.id==='close')$('#dlg').close();
+else if(b.id==='lang'){lang=lang==='bn'?'en':'bn';render()}
+else if(d.div!==undefined){div=+d.div;render()}
+else if(d.tab!==undefined){tab=+d.tab;render()}
+else if(d.cat){cat=d.cat;q='';render()}
+else if(d.save){saved=saved.includes(d.save)?saved.filter(x=>x!==d.save):[...saved,d.save];try{localStorage.setItem('tgb',JSON.stringify(saved))}catch(x){}toast(t(saved.includes(d.save)?'Added to wishlist|পছন্দের তালিকায় যোগ হয়েছে':'Removed from wishlist|তালিকা থেকে সরানো হয়েছে'));cards()}
+else if(d.district){const n=d.district.split('|')[0];openInfo(t(d.district),n+' District',n+' District')}
+else if(d.place!==undefined){const p=P[d.place];openInfo(t(p[0]),p[2],p[0].split('|')[0])}});
+function submit(f){if(f.reportValidity&&!f.reportValidity())return;
+const v=Object.fromEntries(new FormData(f));
+if(f.id==='search'){q=$('#q').value.trim();cat='all';
+const d=DIV.flatMap(x=>x[1].split(',')).find(x=>x.toLowerCase().split('|').includes(q.toLowerCase()));
+if(d){const n=d.split('|')[0];q='';openInfo(t(d),n+' District',n+' District')}else{cards();$('#places').scrollIntoView()}}
+if(f.id==='hotel')window.open('https://www.google.com/maps/search/'+encodeURIComponent(v.k+' in '+v.w+', Bangladesh'),'_blank');
+if(f.id==='plan'){const p=P[v.to],n=+v.days,people=+v.n,total=n*people*+v.s,fmt=x=>x.toLocaleString(lang==='bn'?'bn-BD':'en-US');
+const rows=Array.from({length:n},(_,i)=>{const date=new Date(v.date);date.setDate(date.getDate()+i);
+const what=n===1?'Travel, sightseeing and return|যাত্রা, ঘোরাঘুরি ও ফেরা':i===0?'Travel, check in, short walk nearby|যাত্রা, চেক-ইন, আশেপাশে ঘোরা':i===n-1?'Local food, shopping, return|স্থানীয় খাবার, কেনাকাটা, ফেরা':i===1?'Main sightseeing|মূল দর্শনীয় স্থান ঘোরা':'Explore nearby places and culture|আশেপাশের স্থান ও সংস্কৃতি দেখা';
+return`<tr><td><b>${date.toLocaleDateString(lang==='bn'?'bn-BD':'en-GB')}</b></td><td>${t(what)}</td></tr>`}).join('');
+const route=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(v.from)}&destination=${encodeURIComponent(p[0].split('|')[0]+', Bangladesh')}`;
+$('#result').innerHTML=`<div class="box"><h3>${esc(v.from)} → ${t(p[0])}</h3><table>${rows}</table><p><b>${t('Rough estimate|আনুমানিক খরচ')}: ৳${fmt(total)}</b><br>${t('Assumes a flat rate per person per day. Long-distance fares are not included.|প্রতি জন প্রতি দিনের একটি ধরে নেওয়া হারে হিসাব। দূরপাল্লার ভাড়া ধরা হয়নি।')}</p><a href="${route}" target="_blank">${t('See route on map|ম্যাপে রুট দেখুন')}</a></div>`}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submit(e.target.closest('form'))}});
+document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{const p=e.target.dataset&&e.target.dataset.pin;if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const k=p.split('|')[0];openInfo(t(p),k+' District',k+' District')}});
+document.addEventListener('mouseover',e=>{const p=e.target.dataset&&e.target.dataset.pin;if(p)$('#tip').textContent=t(p)});
+window.addEventListener('scroll',()=>{const r=document.documentElement;$('#prog').style.width=100*r.scrollTop/(r.scrollHeight-r.clientHeight||1)+'%'});
+render();
+</script>
+</body>
+</html>
